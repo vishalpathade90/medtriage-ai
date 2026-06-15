@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedTriage AI — Symptom Analysis</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/patient.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" stroke="#22C9A0" stroke-width="2"/>
+          <path d="M14 7v14M7 14h14" stroke="#22C9A0" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>MedTriage <em>AI</em></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Patient Portal</a>
+        <a href="pages/doctor.html">Provider Dashboard</a>
+        <a href="pages/history.html">My History</a>
+      </div>
+      <div class="nav-actions">
+        <span class="hipaa-badge">🔒 HIPAA Compliant</span>
+        <button class="btn-ghost" id="loginBtn">Sign In</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-tag">AI-Powered Triage</div>
+        <h1>Understand your symptoms<br><span class="accent">before</span> you visit.</h1>
+        <p class="hero-sub">Describe how you feel in plain language. Our AI analyzes your symptoms, cross-references clinical databases, and guides you to the right level of care — instantly and privately.</p>
+        <div class="trust-row">
+          <span>✓ No data sold</span>
+          <span>✓ End-to-end encrypted</span>
+          <span>✓ Not a substitute for emergency care</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring r2"></div>
+        <div class="cross-icon">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+            <circle cx="28" cy="28" r="27" stroke="#22C9A0" stroke-width="2"/>
+            <path d="M28 12v32M12 28h32" stroke="#22C9A0" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Symptom Input -->
+    <section class="symptom-section" id="checker">
+      <div class="container">
+        <div class="step-indicator">
+          <div class="step active" id="step1">
+            <span class="step-num">1</span>
+            <span>Describe Symptoms</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" id="step2">
+            <span class="step-num">2</span>
+            <span>Patient Details</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" id="step3">
+            <span class="step-num">3</span>
+            <span>AI Analysis</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Symptoms -->
+        <div class="form-panel" id="panel1">
+          <div class="panel-header">
+            <h2>How are you feeling?</h2>
+            <p>Describe your symptoms in your own words. Be as specific as you can.</p>
+          </div>
+
+          <div class="symptom-input-wrap">
+            <textarea
+              id="symptomText"
+              placeholder="e.g. I've had a throbbing headache behind my right eye for 2 days, along with nausea and sensitivity to light. My temperature is 38.5°C..."
+              rows="5"
+            ></textarea>
+            <div class="input-meta">
+              <span id="charCount">0 / 1000</span>
+              <button class="btn-voice" id="voiceBtn" title="Voice input">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="quick-tags">
+            <p class="tags-label">Common symptoms — tap to add:</p>
+            <div class="tags-row" id="quickTags">
+              <button class="tag" data-symptom="fever">🌡️ Fever</button>
+              <button class="tag" data-symptom="headache">🤕 Headache</button>
+              <button class="tag" data-symptom="chest pain">💔 Chest Pain</button>
+              <button class="tag" data-symptom="shortness of breath">😮‍💨 Breathlessness</button>
+              <button class="tag" data-symptom="nausea">🤢 Nausea</button>
+              <button class="tag" data-symptom="fatigue">😴 Fatigue</button>
+              <button class="tag" data-symptom="cough">😷 Cough</button>
+              <button class="tag" data-symptom="abdominal pain">🫃 Abdominal Pain</button>
+              <button class="tag" data-symptom="dizziness">💫 Dizziness</button>
+              <button class="tag" data-symptom="rash">🔴 Rash</button>
+            </div>
+          </div>
+
+          <div class="duration-row">
+            <div class="field-group">
+              <label>How long have you had these symptoms?</label>
+              <select id="durationSelect">
+                <option value="">Select duration</option>
+                <option value="< 1 hour">Less than 1 hour</option>
+                <option value="1-6 hours">1–6 hours</option>
+                <option value="6-24 hours">6–24 hours</option>
+                <option value="1-3 days">1–3 days</option>
+                <option value="3-7 days">3–7 days</option>
+                <option value="1-2 weeks">1–2 weeks</option>
+                <option value="> 2 weeks">More than 2 weeks</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Severity (1–10)</label>
+              <div class="severity-slider">
+                <input type="range" id="severitySlider" min="1" max="10" value="5">
+                <div class="severity-labels">
+                  <span>Mild</span>
+                  <span id="severityValue">5</span>
+                  <span>Severe</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="nextToStep2">Continue to Patient Details →</button>
+        </div>
+
+        <!-- Step 2: Patient Details -->
+        <div class="form-panel hidden" id="panel2">
+          <div class="panel-header">
+            <h2>A few details about you</h2>
+            <p>This helps us provide more accurate guidance. All information is anonymized.</p>
+          </div>
+
+          <div class="fields-grid">
+            <div class="field-group">
+              <label>Age</label>
+              <input type="number" id="patientAge" placeholder="e.g. 34" min="0" max="120">
+            </div>
+            <div class="field-group">
+              <label>Biological Sex</label>
+              <select id="patientSex">
+                <option value="">Prefer not to say</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+            <div class="field-group full">
+              <label>Existing medical conditions (optional)</label>
+              <input type="text" id="conditions" placeholder="e.g. diabetes, hypertension, asthma...">
+            </div>
+            <div class="field-group full">
+              <label>Current medications (optional)</label>
+              <input type="text" id="medications" placeholder="e.g. metformin, lisinopril...">
+            </div>
+          </div>
+
+          <div class="warning-flags">
+            <p class="flags-label">⚠️ Are any of these present?</p>
+            <div class="flags-grid">
+              <label class="flag-check"><input type="checkbox" id="flag1"> Difficulty breathing</label>
+              <label class="flag-check"><input type="checkbox" id="flag2"> Chest pain or pressure</label>
+              <label class="flag-check"><input type="checkbox" id="flag3"> Sudden severe headache</label>
+              <label class="flag-check"><input type="checkbox" id="flag4"> Loss of consciousness</label>
+              <label class="flag-check"><input type="checkbox" id="flag5"> High fever (>39.5°C / 103°F)</label>
+              <label class="flag-check"><input type="checkbox" id="flag6"> Pregnancy</label>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-ghost" id="backToStep1">← Back</button>
+            <button class="btn-primary" id="analyzeBtn">Analyze Symptoms →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Results -->
+        <div class="form-panel hidden" id="panel3">
+          <div id="loadingState" class="loading-state">
+            <div class="loading-animation">
+              <div class="loading-ring"></div>
+              <div class="loading-ring r2"></div>
+              <div class="loading-ring r3"></div>
+            </div>
+            <p class="loading-text">Analyzing symptoms with AI…</p>
+            <p class="loading-sub">Cross-referencing clinical databases</p>
+          </div>
+
+          <div id="resultsState" class="hidden">
+            <div class="triage-banner" id="triageBanner"></div>
+
+            <div class="results-grid">
+              <div class="results-main">
+                <div class="card">
+                  <h3>AI Assessment</h3>
+                  <div id="aiAssessment" class="assessment-text"></div>
+                </div>
+                <div class="card">
+                  <h3>Possible Conditions</h3>
+                  <div id="possibleConditions" class="conditions-list"></div>
+                </div>
+                <div class="card">
+                  <h3>Recommended Action</h3>
+                  <div id="recommendedAction" class="action-block"></div>
+                </div>
+              </div>
+              <div class="results-sidebar">
+                <div class="card emergency-card" id="emergencyCard">
+                  <div class="emergency-icon">🚨</div>
+                  <h4>Emergency Signs</h4>
+                  <p id="emergencySigns"></p>
+                </div>
+                <div class="card">
+                  <h4>Specialist Referral</h4>
+                  <div id="specialistInfo"></div>
+                </div>
+                <div class="card disclaimer-card">
+                  <p>⚕️ This AI analysis is for informational guidance only. Always consult a qualified healthcare professional for diagnosis and treatment.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="results-actions">
+              <button class="btn-outline" id="saveReport">📄 Save Report</button>
+              <button class="btn-outline" id="shareDoctor">👨‍⚕️ Share with Doctor</button>
+              <button class="btn-primary" id="startOver">Start New Assessment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+      <div class="container">
+        <h2 class="section-title">How MedTriage AI works</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Clinical NLP</h3>
+            <p>Our model understands plain-language descriptions and maps them to ICD-10 diagnostic codes with high accuracy.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Evidence-Based</h3>
+            <p>Cross-referenced against WHO guidelines, UpToDate, and peer-reviewed clinical databases in real time.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>HIPAA Compliant</h3>
+            <p>All patient data is encrypted at rest and in transit. We never sell or share your health information.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Instant Triage</h3>
+            <p>Get a structured triage recommendation in under 30 seconds, with clear guidance on urgency and next steps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" stroke="#22C9A0" stroke-width="2"/>
+          <path d="M14 7v14M7 14h14" stroke="#22C9A0" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>MedTriage AI</span>
+      </div>
+      <p class="footer-disclaimer">This tool does not constitute medical advice. In an emergency, call your local emergency number immediately.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">HIPAA Notice</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/patient.js"></script>
+  <script src="js/api.js"></script>
+</body>
+</html>

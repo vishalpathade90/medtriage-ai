@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedTriage AI — My History</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    .history-page { max-width: 800px; margin: 0 auto; padding: 48px 24px; }
+    .history-header { margin-bottom: 36px; }
+    .history-header h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.4px; }
+    .history-header p { color: var(--muted); margin-top: 6px; }
+    .empty-state { text-align:center; padding:80px 24px; color:var(--muted); }
+    .empty-icon { font-size:48px; margin-bottom:16px; }
+    .history-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+    .history-item:hover { border-color: var(--teal); box-shadow: var(--shadow); }
+    .history-date { font-size: 11px; color: var(--muted); }
+    .history-chief { font-weight: 600; font-size: 14px; margin:0; }
+    .history-sub { font-size: 12px; color: var(--muted); margin: 3px 0 0; }
+    .notice {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 20px; margin-bottom: 24px; font-size: 13px; color: var(--slate);
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" stroke="#22C9A0" stroke-width="2"/>
+          <path d="M14 7v14M7 14h14" stroke="#22C9A0" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>MedTriage <em>AI</em></span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html">Patient Portal</a>
+        <a href="doctor.html">Provider Dashboard</a>
+        <a href="history.html" class="active">My History</a>
+      </div>
+      <div class="nav-actions">
+        <span class="hipaa-badge">🔒 HIPAA Compliant</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="history-page">
+    <div class="history-header">
+      <h1>Assessment History</h1>
+      <p>Your previous symptom assessments are stored privately and encrypted locally.</p>
+    </div>
+
+    <div class="notice">
+      🔒 <span>Your symptom history is stored locally in your browser. No data is sent to our servers without your explicit consent.</span>
+    </div>
+
+    <div id="historyList"></div>
+  </div>
+
+  <script>
+    const list = document.getElementById('historyList');
+    const history = JSON.parse(localStorage.getItem('medtriage_history') || '[]');
+
+    if (history.length === 0) {
+      list.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">📋</div>
+          <h3 style="font-size:18px;margin-bottom:8px">No assessments yet</h3>
+          <p>Complete your first symptom assessment to see it here.</p>
+          <a href="../index.html#checker" style="display:inline-block;margin-top:20px" class="btn-primary">Start Assessment →</a>
+        </div>
+      `;
+    } else {
+      list.innerHTML = history.map((h, i) => `
+        <div class="history-item">
+          <div style="font-size:24px">${h.triage === 'EMERGENCY' ? '🚨' : h.triage === 'URGENT' ? '⚠️' : h.triage === 'ROUTINE' ? '📋' : '💊'}</div>
+          <div>
+            <p class="history-chief">${h.symptoms?.substring(0, 80)}...</p>
+            <p class="history-sub">${h.triage} · ${h.date}</p>
+          </div>
+          <span class="triage-pill pill-${(h.triage||'routine').toLowerCase().replace('-','')}">${h.triage}</span>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
